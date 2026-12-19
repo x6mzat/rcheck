@@ -3,7 +3,7 @@
 This document describes the trust boundaries implemented in the v0.4.0 code in
 this repository. It complements [SECURITY.md](../SECURITY.md); it does not
 replace coordinated disclosure. Report suspected vulnerabilities privately at
-<https://github.com/dolukadehiterstut/rcheck/security/advisories/new>.
+<https://github.com/x6mzat/rcheck/security/advisories/new>.
 
 ## What RCheck is
 

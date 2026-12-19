@@ -5,7 +5,7 @@ edition = "2021"
 rust-version = "1.85"
 description = "Rust-based cross-ecosystem dependency analyzer and vulnerability scanner"
 license = "MIT"
-repository = "https://github.com/dolukadehiterstut/rcheck"
+repository = "https://github.com/x6mzat/rcheck"
 keywords = ["security", "dependencies", "vulnerability", "osv", "supply-chain"]
 categories = ["command-line-utilities", "development-tools"]
 

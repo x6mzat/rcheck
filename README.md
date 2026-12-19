@@ -1,16 +1,33 @@
 # RCheck
 
+[![CI](https://github.com/x6mzat/rcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/x6mzat/rcheck/actions/workflows/ci.yml)
+[![Release](https://github.com/x6mzat/rcheck/actions/workflows/release.yml/badge.svg)](https://github.com/x6mzat/rcheck/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/v/release/x6mzat/rcheck?display_name=tag&sort=semver)](https://github.com/x6mzat/rcheck/releases/latest)
+[![Security audit](https://github.com/x6mzat/rcheck/actions/workflows/audit.yml/badge.svg)](https://github.com/x6mzat/rcheck/actions/workflows/audit.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](Cargo.toml)
+[![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-6aa84f)](https://github.com/x6mzat/rcheck/releases/latest)
+
 RCheck v0.4.0 is a static, cross-ecosystem dependency analyzer and vulnerability scanner for
 Python/PyPI and JavaScript/npm projects. It reads manifests and lockfiles, builds a dependency
 graph, checks exact versions against [OSV.dev](https://osv.dev/), and produces terminal, JSON,
 HTML, SARIF and graph reports.
 
-Source repository: <https://github.com/dolukadehiterstut/rcheck.git>
+Source repository: <https://github.com/x6mzat/rcheck.git>
 
 > **Stability boundary.** JSON report schema `1.3` and graph payload schema `1.0` are versioned
 > additive interfaces. Graph *layout* and the interactive HTML/DOT presentation are not stable
 > APIs; use the documented payload fields for automation. Triage heuristics (risk scores,
 > priority tiers and static reachability) are evidence aids, not exploitability proofs.
+
+## Highlights
+
+- **Cross-ecosystem:** scans Python (PyPI) and JavaScript/npm projects in one graph.
+- **Lockfile-first:** uses exact locked versions when available for reproducible results.
+- **Actionable reports:** terminal, JSON (schema 1.3), self-contained HTML, SARIF 2.1.0, and graph exports (DOT/HTML).
+- **Triage signals:** risk/priority heuristics and optional static reachability (never hides findings).
+- **Safe by design:** no code execution, no package installs, HTTPS-only fixed endpoints, explicit incomplete-scan handling.
+- **CI-ready:** `rcheck check --fail-on high` with meaningful exit codes and ready-to-use GitHub Actions workflows.
 
 RCheck is deliberately conservative:
 
@@ -31,13 +48,26 @@ RCheck is deliberately conservative:
 Rust 1.85 or newer is required.
 
 ```sh
-git clone https://github.com/dolukadehiterstut/rcheck.git
+git clone https://github.com/x6mzat/rcheck.git
 cd rcheck
 cargo build --release
 ./target/release/rcheck --help
 ```
 
 You can also install the binary with `cargo install --path .`.
+
+### Download prebuilt binaries
+
+Prebuilt release binaries (Linux, macOS Intel/ARM, Windows) are published on the
+[Releases](https://github.com/x6mzat/rcheck/releases/latest) page. Each archive includes a
+SHA-256 checksum file.
+
+```sh
+# Example (Linux x86_64) - replace VERSION with the release tag, e.g. v0.4.0
+curl -LO https://github.com/x6mzat/rcheck/releases/latest/download/rcheck-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf rcheck-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
+./rcheck --help
+```
 
 ### Your first scan
 
@@ -94,6 +124,32 @@ Useful flags:
   to `rcheck-report.<ext>`.
 - If you need reproducibility, prefer a lockfile. If RCheck cannot resolve a version, it reports
   the package as unresolved instead of guessing.
+
+### Use in GitHub Actions
+
+```yaml
+name: Dependency audit
+on: [push, pull_request]
+
+jobs:
+  rcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install rcheck
+        run: cargo install --git https://github.com/x6mzat/rcheck.git --locked rcheck
+      - name: Scan (fail on high+)
+        run: rcheck check . --fail-on high
+      - name: Export SARIF
+        if: always()
+        run: rcheck report . --format sarif --output rcheck.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: rcheck.sarif
+```
 
 ### Common recipes
 
