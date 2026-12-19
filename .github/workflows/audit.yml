@@ -33,4 +33,4 @@ jobs:
       - name: Install cargo-audit
         run: cargo install cargo-audit --locked
       - name: Audit dependencies
-        run: cargo audit --lockfile Cargo.lock
+        run: cargo audit -f Cargo.lock
