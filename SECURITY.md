@@ -17,7 +17,7 @@ be released for 0.3.x.
 
 Report suspected vulnerabilities privately through GitHub security advisories:
 
-<https://github.com/dolukadehiterstut/rcheck/security/advisories/new>
+<https://github.com/x6mzat/rcheck/security/advisories/new>
 
 Do not open a public issue for a suspected vulnerability. Include:
 

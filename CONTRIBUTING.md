@@ -144,4 +144,4 @@ when upgrading them.
 
 Please follow [SECURITY.md](SECURITY.md) for private disclosure rather than filing a public
 issue for a vulnerability. Use
-<https://github.com/dolukadehiterstut/rcheck/security/advisories/new>.
+<https://github.com/x6mzat/rcheck/security/advisories/new>.

@@ -41,7 +41,7 @@ impl Default for ToolInfo {
         Self {
             name: "rcheck",
             version: env!("CARGO_PKG_VERSION"),
-            information_uri: "https://github.com/dolukadehiterstut/rcheck",
+            information_uri: "https://github.com/x6mzat/rcheck",
         }
     }
 }
